@@ -1,0 +1,22 @@
+- ansible.builtin.file:
+    path: /etc/ssh/sshd/sshd_config.d/01-permitrootlogin.conf
+    state: absent
+  notify: Restart SSHD
+
+- ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: '^#?PermitRootLogin'
+    line: PermitRootLogin prohibit-password
+  notify: Restart SSHD
+
+- ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: '^#?PasswordAuthentication'
+    line: PasswordAuthentication no
+  notify: Restart SSHD
+
+- ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: '^#?PermitEmptyPasswords'
+    line: PermitEmptyPasswords no
+  notify: Restart SSHD
