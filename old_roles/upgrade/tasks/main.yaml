@@ -1,3 +1,4 @@
+---
 - name: Update all packages for Debian-like Systems
   apt:
     update_cache: yes

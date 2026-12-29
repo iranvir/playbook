@@ -1,3 +1,4 @@
+---
 - name: Creates database for WordPress
   community.mysql.mysql_db:
     name: "{{ wordpress_mysql_db }}"

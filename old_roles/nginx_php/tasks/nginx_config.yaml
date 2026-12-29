@@ -1,3 +1,4 @@
+---
 - name: Remove default nginx configs
   ansible.builtin.file:
     path: '{{ item }}'

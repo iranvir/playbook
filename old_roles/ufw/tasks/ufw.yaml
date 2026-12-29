@@ -1,3 +1,4 @@
+---
 - name: UFW allow OpenSSH
   community.general.ufw:
     rule: allow

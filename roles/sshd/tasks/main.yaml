@@ -1,3 +1,4 @@
+---
 - ansible.builtin.file:
     path: /etc/ssh/sshd/sshd_config.d/01-permitrootlogin.conf
     state: absent

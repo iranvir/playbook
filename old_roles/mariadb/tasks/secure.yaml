@@ -1,3 +1,4 @@
+---
 - name: Remove Anonymous mysql_user
   community.mysql.mysql_user:
     name: ''
