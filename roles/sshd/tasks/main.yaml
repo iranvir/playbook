@@ -1,22 +1,26 @@
 ---
-- ansible.builtin.file:
+- name: Remove 01-permitrootlogin.conf file
+  ansible.builtin.file:
     path: /etc/ssh/sshd/sshd_config.d/01-permitrootlogin.conf
     state: absent
   notify: Restart SSHD
 
-- ansible.builtin.lineinfile:
+- name: Fix PermitRootLogin setting
+  ansible.builtin.lineinfile:
     path: /etc/ssh/sshd_config
     regexp: '^#?PermitRootLogin'
     line: PermitRootLogin prohibit-password
   notify: Restart SSHD
 
-- ansible.builtin.lineinfile:
+- name: Fix PasswordAuthentication setting
+  ansible.builtin.lineinfile:
     path: /etc/ssh/sshd_config
     regexp: '^#?PasswordAuthentication'
     line: PasswordAuthentication no
   notify: Restart SSHD
 
-- ansible.builtin.lineinfile:
+- name: Fix PermitEmptyPasswords setting
+  ansible.builtin.lineinfile:
     path: /etc/ssh/sshd_config
     regexp: '^#?PermitEmptyPasswords'
     line: PermitEmptyPasswords no
