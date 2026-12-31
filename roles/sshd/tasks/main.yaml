@@ -1,7 +1,7 @@
 ---
 - name: Remove 01-permitrootlogin.conf file
   ansible.builtin.file:
-    path: /etc/ssh/sshd/sshd_config.d/01-permitrootlogin.conf
+    path: /etc/ssh/sshd_config.d/01-permitrootlogin.conf
     state: absent
   notify: Restart SSHD
 
