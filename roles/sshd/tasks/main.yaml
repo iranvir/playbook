@@ -4,6 +4,14 @@
     path: /etc/ssh/sshd_config.d/01-permitrootlogin.conf
     state: absent
   notify: Restart SSHD
+  when: ansible_facts['os_family'] == 'RedHat'
+
+- name: Remove 50-cloud.conf file
+  ansible.builtin.file:
+    path: /etc/ssh/sshd_config.d/50-cloud-init.conf
+    state: absent
+  notify: Restart SSHD
+  when: ansible_facts['os_family'] == 'Debian'
 
 - name: Fix PermitRootLogin setting
   ansible.builtin.lineinfile:

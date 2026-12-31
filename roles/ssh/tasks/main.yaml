@@ -1,10 +1,6 @@
 ---
-- name: Add ssh keys to root user
-  ansible.builtin.lineinfile:
-    path: "/root/.ssh/authorized_keys"
-    line: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJLMRqbvQGJLpwbZDUx1LEevwyxjGxZDS+IkX+tRcNxX ranvir@Zephyrus"
-    create: true
-    owner: "root"
-    group: "root"
-    mode: "0600"
+- name: Set authorized key taken from file
+  ansible.posix.authorized_key:
+    user: root
     state: present
+    key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJLMRqbvQGJLpwbZDUx1LEevwyxjGxZDS+IkX+tRcNxX ranvir@Zephyrus"
